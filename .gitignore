@@ -1,0 +1,15 @@
+node_modules
+dist
+.prisma
+src/generated
+.env
+.env.*.local
+npm-debug.log*
+pnpm-debug.log*
+coverage
+.DS_Store
+.vscode
+*.tsbuildinfo
+
+
+/src/generated/prisma
