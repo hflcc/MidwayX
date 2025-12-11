@@ -1,8 +1,14 @@
 import request from "supertest";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import { createApp } from "@/app";
 import { env } from "@/config/environment";
+
+vi.mock("@/lib/redis", () => ({
+  redis: {
+    ping: vi.fn().mockResolvedValue("PONG"),
+  },
+}));
 
 const app = createApp();
 
@@ -16,5 +22,6 @@ describe("Health module", () => {
       name: env.APP_NAME,
       version: env.APP_VERSION,
     });
+    expect(response.body.dependencies?.redis?.status).toBe("up");
   });
 });

@@ -13,6 +13,11 @@ const envSchema = z.object({
   APP_VERSION: z.string().min(1).default("0.1.0"),
   API_PREFIX: z.string().min(1).default("/api"),
   DATABASE_URL: z.string().url().default("mysql://root:root@localhost:3306/sse"),
+  REDIS_URL: z.string().url().default("redis://localhost:6379/0"),
+  REDIS_TLS: z.coerce.boolean().default(false),
+  REDIS_KEY_PREFIX: z.string().default("sse:"),
+  REDIS_CONNECT_TIMEOUT: z.coerce.number().min(100).max(30000).default(5000),
+  REDIS_MAX_RETRIES: z.coerce.number().min(0).max(50).default(3),
 });
 
 const parsedEnvironment = envSchema.safeParse(process.env);

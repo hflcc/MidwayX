@@ -4,6 +4,7 @@ import { createApp } from "@/app";
 import { env } from "@/config/environment";
 import { logger } from "@/lib/logger";
 import { prisma } from "@/lib/prisma";
+import { redis } from "@/lib/redis";
 
 const app = createApp();
 const server = http.createServer(app);
@@ -29,6 +30,13 @@ const gracefulShutdown = (signal: NodeJS.Signals) => {
       logger.info("Prisma disconnected");
     } catch (disconnectError) {
       logger.error({ err: disconnectError }, "Failed to disconnect Prisma");
+    }
+
+    try {
+      await redis.quit();
+      logger.info("Redis disconnected");
+    } catch (redisError) {
+      logger.error({ err: redisError }, "Failed to disconnect Redis");
     }
 
     logger.info("HTTP server closed gracefully");
